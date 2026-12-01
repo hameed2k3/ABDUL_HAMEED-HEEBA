@@ -1,110 +1,732 @@
-/* Coordinated Nikah stationery. Content remains in normal document flow. */
-:root { --ivory:#f5eddd; --paper:#fbf5e8; --burgundy:#68172d; --ink:#503137; --muted:#775d53; --gold:#a18450; --line:#b69b6d66; }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; background:#e7decd; }
-body { margin:0; color:var(--ink); font:400 17px/1.65 var(--font-english),Georgia,serif; background:var(--ivory); -webkit-font-smoothing:antialiased; }
-button,a { -webkit-tap-highlight-color:transparent; }
-button { font:inherit; color:inherit; cursor:pointer; }
-a { color:inherit; text-underline-offset:4px; }
-button:focus-visible,a:focus-visible { outline:2px solid var(--burgundy); outline-offset:5px; }
-button:disabled { cursor:default; }
-p,h1,h2,h3,blockquote { margin:0; }
-h1,h2,h3 { font-weight:400; }
-h2 { color:var(--burgundy); font-size:clamp(28px,4.8vw,36px); line-height:1.25; text-wrap:balance; }
-h3 { color:var(--burgundy); font-size:22px; line-height:1.3; }
-.invitation-content { max-width:680px; margin:auto; background:var(--paper); box-shadow:0 0 45px #3b1d1d0b; outline:0; }
-.paper-section { position:relative; isolation:isolate; background:linear-gradient(#fffcf399,#fffcf399),url('/assets/images/ivory-cotton-paper-v1.webp') center / 680px auto; text-align:center; border-bottom:1px solid var(--line); }
-.paper-border { position:absolute; inset:0; z-index:-1; pointer-events:none; background:url('/assets/images/stationery-border-v2.svg') center / 100% 100% no-repeat; opacity:.85; }
-.date-section .paper-border,.schedule-section .paper-border,.venues-section .paper-border { background-image:url('/assets/images/stationery-frame-v1.svg'); }
-.section-inner { position:relative; padding:90px clamp(30px,7.5vw,64px); }
-.eyebrow { font-size:11px; line-height:1.7; letter-spacing:.17em; text-transform:uppercase; color:var(--muted); margin-bottom:16px; }
-.arabesque-divider { display:block; width:150px; height:24px; margin:22px auto; color:var(--gold); }
-.section-introduction { color:var(--muted); font-size:17px; line-height:1.65; margin:0 auto 26px; text-wrap:balance; }
-.arabic { font-family:var(--font-arabic),serif; font-weight:400; font-synthesis:none; letter-spacing:normal; word-spacing:normal; }
-.welcome-section { min-height:100svh; }
-.welcome-layout { min-height:100svh; display:flex; flex-direction:column; align-items:center; padding:48px clamp(28px,6vw,54px) 28px; gap:26px; }
-.bismillah-block { position:relative; z-index:1; }
-.bismillah { font-size:clamp(27px,5.9vw,35px); line-height:1.8; color:var(--burgundy); white-space:nowrap; }
-.bismillah-meaning { font-size:11px; color:var(--muted); }
-.welcome-arch { position:relative; width:100%; max-width:490px; margin:auto 0; padding:91px 18px 40px; }
-.geometric-arch { position:absolute; inset:0; width:100%; height:100%; color:var(--gold); pointer-events:none; z-index:-1; }
-.welcome-arch .eyebrow { font-size:10px; margin-bottom:12px; letter-spacing:.15em; }
-.formal-invitation { font-size:16px; line-height:1.6; }
-.couple-names { display:flex; flex-direction:column; align-items:center; margin:24px 0 0; color:var(--burgundy); }
-.person-name { display:block; font:400 clamp(45px,10vw,66px)/1.1 var(--font-names),cursive; white-space:nowrap; }
-.person-name small { display:block; margin-top:6px; font:400 14px/1.5 var(--font-english),Georgia,serif; color:var(--muted); letter-spacing:.04em; }
-.couple-ampersand { font:400 28px/1.1 var(--font-names),cursive; color:var(--gold); margin:10px 0 6px; }
-.welcome-town { font-size:14px; letter-spacing:.05em; }
-.welcome-arch .arabesque-divider { width:120px; margin:20px auto 14px; }
-.scroll-cue { display:flex; flex-direction:column; align-items:center; min-height:46px; padding:4px 18px; color:var(--muted); font-size:11px; letter-spacing:.16em; text-decoration:none; text-transform:uppercase; line-height:1.5; }
-.scroll-arrow { font-size:23px; line-height:1.4; color:var(--burgundy); }
-.date-section { min-height:100svh; display:grid; align-items:center; scroll-margin-top:0; }
-.home-date-reveal { display:flex; flex-direction:column; align-items:center; }
-.home-scratch-seal { --seal-size:180px; position:relative; width:var(--seal-size); height:var(--seal-size); padding:0; border:0; border-radius:50%; background:transparent; }
-.scratch-date-medallion { position:absolute; inset:13%; border:1px solid var(--line); border-radius:50%; display:flex; flex-direction:column; justify-content:center; color:var(--burgundy); background:var(--paper); opacity:0; transition:opacity .3s ease; }
-.home-scratch-seal.is-ready .scratch-date-medallion,.home-scratch-seal.is-revealed .scratch-date-medallion { opacity:1; }
-.scratch-date-day { font-size:38px; line-height:1.05; }
-.scratch-date-month { font-size:16px; line-height:1.6; }
-.scratch-date-year { font-size:13px; letter-spacing:.15em; }
-.scratch-seal-canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; opacity:0; transition:opacity .35s ease; }
-.home-scratch-seal.is-ready .scratch-seal-canvas { opacity:1; }
-.home-scratch-seal.is-revealed .scratch-seal-canvas { opacity:0; pointer-events:none; }
-.scratch-loading { position:absolute; inset:15%; display:grid; place-items:center; border-radius:50%; color:var(--paper); background:var(--burgundy); font:400 40px var(--font-names),cursive; }
-.home-scratch-caption { display:flex; flex-direction:column; justify-content:center; min-height:64px; margin-top:12px; font-size:14px; color:var(--muted); }
-.home-scratch-caption strong { color:var(--burgundy); font-size:23px; line-height:1.45; font-weight:400; }
-.reveal-date-alternative { border:0; background:transparent; text-decoration:underline; text-underline-offset:4px; font-size:13px; color:var(--burgundy); min-height:44px; padding:8px 18px; }
-.reveal-date-alternative:disabled { color:var(--muted); text-decoration:none; }
-.countdown-wrap { margin-top:26px; padding-top:24px; border-top:1px solid var(--line); }
-.countdown-wrap h3 { font-size:15px; color:var(--muted); margin-bottom:20px; }
-.countdown { display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; gap:8px; max-width:390px; margin:auto; align-items:start; }
-.countdown-block { display:flex; flex-direction:column; align-items:center; min-width:0; }
-.countdown-number-window { display:block; overflow:hidden; height:42px; }
-.countdown-number { display:block; font-size:36px; line-height:42px; color:var(--burgundy); font-variant-numeric:tabular-nums; transition:transform .25s ease,opacity .25s ease; }
-.countdown-number.digit-out { transform:translateY(-8px); opacity:0; }
-.countdown-number.digit-in { transform:translateY(8px); opacity:0; }
-.countdown-separator { font-size:24px; line-height:40px; color:var(--gold); }
-.countdown-label { color:var(--muted); font-size:11px; margin-top:7px; }
-.celebration-schedule { list-style:none; margin:36px 0 28px; padding:0; text-align:left; }
-.celebration-schedule li { display:grid; grid-template-columns:30px 1fr auto; align-items:center; gap:14px; padding:24px 0; border-top:1px solid var(--line); }
-.celebration-schedule li:last-child { border-bottom:1px solid var(--line); }
-.schedule-number { color:var(--gold); font-size:12px; letter-spacing:.06em; }
-.schedule-details h3 { margin-bottom:6px; font-size:25px; }
-.schedule-details p { font-size:14px; color:var(--muted); line-height:1.5; }
-.schedule-time { color:var(--burgundy); font-size:17px; white-space:nowrap; }
-.small-note { font-size:14px; color:var(--muted); max-width:280px; margin:auto; }
-.venue-directory { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:34px -14px; }
-.venue-card { display:flex; flex-direction:column; align-items:center; border:1px solid var(--line); border-radius:70px 70px 3px 3px; padding:32px 9px 17px; background:#fffaf036; min-width:0; transition:background .2s,border-color .2s; }
-.venue-card[aria-pressed="true"] { border-color:var(--burgundy); background:#68172d07; }
-.venue-card-event { font-size:16px; color:var(--burgundy); }
-.venue-card-time { font-size:12px; margin:5px 0 19px; color:var(--muted); }
-.venue-card-name { font-size:15px; line-height:1.35; flex:1; }
-.venue-card-town { font-size:10px; margin-top:9px; }
-.venue-card-action { font-size:11px; margin-top:16px; color:var(--burgundy); text-decoration:underline; text-underline-offset:4px; }
-.venue-map-anchor { scroll-margin-top:24px; }
-.venue-map-panel { border:1px solid var(--line); padding:13px; background:#fffcf54d; }
-.venue-map-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-bottom:1px solid var(--line); }
-.venue-map-tabs button { padding:12px 3px; min-height:44px; border:0; background:transparent; color:var(--muted); font-size:13px; }
-.venue-map-tabs button[aria-pressed="true"] { color:var(--burgundy); box-shadow:inset 0 -2px var(--burgundy); }
-.map-caption { padding:23px 0 19px; }
-.map-caption h3 { font-size:21px; }
-.map-caption p { font-size:13px; color:var(--muted); margin-top:6px; }
-.venue-map-panel iframe { display:block; border:0; width:100%; height:290px; background:#e5ddc9; }
-.directions-link { display:flex; align-items:center; justify-content:center; gap:14px; padding:14px 9px; margin-top:12px; background:var(--burgundy); color:var(--paper); font-size:14px; text-decoration:none; min-height:48px; }
-.marriage-dua { margin:30px auto; }
-.marriage-dua .arabic { font-size:31px; line-height:2.1; color:var(--burgundy); text-wrap:balance; }
-.dua-meaning { font-size:17px; margin:20px auto 12px; max-width:340px; text-wrap:balance; }
-.marriage-dua cite { font-size:11px; font-style:normal; color:var(--muted); }
-.family-invitation { max-width:390px; margin:30px auto; font-size:17px; }
-.closing-wishes { font:400 40px/1.4 var(--font-names),cursive; color:var(--burgundy); margin-top:36px; }
-.family-message { font-size:16px; margin:10px 0 3px; }
-.blessings-section .section-inner>p:not([class]) { color:var(--muted); font-size:14px; }
-.closing-names { color:var(--burgundy); font:400 clamp(31px,6.8vw,44px)/1.5 var(--font-names),cursive; margin-top:36px; }
-.closing-names span { color:var(--gold); }
-.section-entrance { opacity:0; transform:translateY(12px); transition:opacity .4s ease,transform .4s ease; }
-.section-entrance.is-visible { opacity:1; transform:none; }
-.noscript-message { position:fixed; inset:0; z-index:200; display:grid; place-items:center; background:var(--ivory); padding:30px; text-align:center; }
-@media(hover:hover) { .venue-card:hover { border-color:var(--burgundy); background:#68172d08; } .directions-link:hover { background:#4e1021; } .scroll-cue:hover { color:var(--burgundy); } }
-@media(min-width:800px) { body { padding:24px 0; background:#e7decd; } .welcome-section,.welcome-layout { min-height:calc(100svh - 48px); } .welcome-arch { max-width:440px; } }
-@media(max-width:600px) { .home-scratch-seal { --seal-size:160px; } .section-inner { padding-top:72px; padding-bottom:72px; } .welcome-layout { gap:20px; } .welcome-arch { padding-top:76px; } .venue-card-town { font-size:9px; } }
-@media(max-width:370px) { body { font-size:16px; } .welcome-layout { padding:36px 25px 24px; } .welcome-arch { padding:68px 14px 32px; } .person-name { font-size:43px; } .bismillah { font-size:26px; } .formal-invitation { font-size:14px; } .welcome-arch .eyebrow { font-size:9px; } .section-inner { padding-left:29px; padding-right:29px; } .venue-directory { grid-template-columns:1fr; margin:28px 0; gap:12px; } .venue-card { display:grid; grid-template-columns:1fr auto; text-align:left; padding:20px; border-radius:4px; column-gap:10px; } .venue-card-event { font-size:20px; } .venue-card-time { margin:0; justify-self:end; } .venue-card-name { margin-top:8px; } .venue-card-town { grid-column:1; margin-top:4px; font-size:12px; } .venue-card-action { grid-column:2; grid-row:2/4; justify-self:end; margin:0; } .schedule-time { font-size:15px; } .celebration-schedule li { gap:8px; grid-template-columns:24px 1fr auto; } .schedule-details h3 { font-size:22px; } .marriage-dua .arabic { font-size:28px; } .family-message { font-size:14px; } }
-@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; transition:none!important; } .section-entrance { opacity:1; transform:none; } .countdown-number { opacity:1!important; transform:none!important; } }
+/* Edge-to-edge materials, with content laid out independently of the artwork. */
+:root {
+  --ivory: #f5eddd;
+  --paper: #fbf5e8;
+  --burgundy: #57192c;
+  --ink: #503137;
+  --muted: #715344;
+  --gold: #a18450;
+  --line: #b69b6d66;
+  --paper-image: url("/assets/images/ivory-cotton-paper-v1.webp");
+  --velvet-image: url("/assets/images/velvet-surface-v1.webp");
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  background: #390b17;
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    400 17px/1.65 var(--font-english),
+    Georgia,
+    serif;
+  background: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #aa8441;
+  outline-offset: 5px;
+}
+button:disabled {
+  cursor: default;
+}
+p,
+h1,
+h2,
+h3,
+blockquote {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+h2 {
+  color: var(--burgundy);
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h3 {
+  color: var(--burgundy);
+  font-size: 26px;
+  line-height: 1.3;
+}
+.invitation-content {
+  width: 100%;
+  outline: 0;
+}
+.paper-section {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  background: var(--paper) var(--paper-image) center/cover;
+  text-align: center;
+  display: grid;
+  align-content: center;
+}
+.section-inner {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 760px;
+  margin: auto;
+  padding: 80px max(26px, env(safe-area-inset-left)) 80px
+    max(26px, env(safe-area-inset-right));
+}
+.eyebrow {
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.arabesque-divider {
+  display: block;
+  width: 140px;
+  height: 24px;
+  margin: 26px auto;
+  color: var(--gold);
+}
+.section-introduction {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0 auto 26px;
+  text-wrap: balance;
+}
+.arabic {
+  font-family: var(--font-arabic), serif;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+.date-section {
+  background: #390b17 var(--velvet-image) center/cover;
+  color: #f8edd8;
+}
+.date-section h2 {
+  color: #f8edd8;
+}
+.date-section .eyebrow {
+  color: #ddc69e;
+}
+.date-section .arabesque-divider {
+  color: #cdb381;
+  margin: 24px auto 38px;
+}
+.date-insert {
+  position: relative;
+  width: min(100%, 320px);
+  margin: 0 auto 42px;
+  padding: 45px 18px 24px;
+  background: #fbf2df var(--paper-image) center/cover;
+  border-radius: 170px 170px 5px 5px;
+  outline: 1px solid #d0b47a;
+  outline-offset: 7px;
+  box-shadow: 0 12px 24px #10000955;
+  color: var(--burgundy);
+}
+.home-date-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.home-scratch-seal {
+  --seal-size: 180px;
+  position: relative;
+  width: var(--seal-size);
+  height: var(--seal-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.scratch-date-medallion {
+  position: absolute;
+  inset: 13%;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--burgundy);
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.home-scratch-seal.is-ready .scratch-date-medallion,
+.home-scratch-seal.is-revealed .scratch-date-medallion {
+  opacity: 1;
+}
+.scratch-date-day {
+  font-size: 38px;
+  line-height: 1.05;
+}
+.scratch-date-month {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.scratch-date-year {
+  font-size: 13px;
+  letter-spacing: 0.15em;
+}
+.scratch-seal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.home-scratch-seal.is-ready .scratch-seal-canvas {
+  opacity: 1;
+}
+.home-scratch-seal.is-revealed .scratch-seal-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+.scratch-loading {
+  position: absolute;
+  inset: 15%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--burgundy);
+  font:
+    400 40px var(--font-names),
+    cursive;
+}
+.home-scratch-caption {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 140px;
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--muted);
+}
+.home-scratch-caption strong {
+  color: var(--burgundy);
+  font-size: 22px;
+  line-height: 1.45;
+  font-weight: 400;
+}
+.arabic-wedding-date {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-arabic), serif;
+  font-synthesis: none;
+  font-weight: 400;
+  color: var(--burgundy);
+  text-align: center;
+  letter-spacing: normal;
+}
+.arabic-wedding-date-text {
+  display: block;
+  font-size: 26px;
+  line-height: 1.75;
+  text-wrap: balance;
+}
+.arabic-wedding-date small {
+  display: block;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.reveal-date-alternative {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 15px;
+  color: var(--burgundy);
+  min-height: 44px;
+  padding: 8px 18px;
+}
+.reveal-date-alternative:disabled {
+  color: var(--muted);
+  text-decoration: none;
+}
+.countdown-wrap {
+  margin: 0 auto;
+  max-width: 410px;
+}
+.countdown-wrap h3 {
+  font-size: 17px;
+  color: #f8edd8;
+  margin-bottom: 24px;
+}
+.countdown {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  gap: 8px;
+  margin: auto;
+  align-items: start;
+}
+.countdown-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.countdown-number-window {
+  display: block;
+  overflow: hidden;
+  height: 46px;
+}
+.countdown-number {
+  display: block;
+  font-size: 38px;
+  line-height: 46px;
+  color: #fff0d8;
+  font-variant-numeric: tabular-nums;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+.countdown-number.digit-out {
+  transform: translateY(-8px);
+  opacity: 0;
+}
+.countdown-number.digit-in {
+  transform: translateY(8px);
+  opacity: 0;
+}
+.countdown-separator {
+  font-size: 24px;
+  line-height: 44px;
+  color: #d2b780;
+}
+.countdown-label {
+  color: #efdbc0;
+  font-size: 12px;
+  margin-top: 7px;
+}
+.schedule-section {
+  overflow: hidden;
+}
+.programme-binding {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: clamp(14px, 4vw, 55px);
+  background: #57192c var(--velvet-image) center/cover;
+  border-right: 4px double #c0a168;
+}
+.schedule-section .section-inner {
+  padding-left: 38px;
+  padding-right: 28px;
+}
+.celebration-schedule {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.celebration-schedule li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px 16px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.celebration-schedule li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.schedule-stud {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  background: var(--gold);
+  justify-self: center;
+  box-shadow: 0 0 0 5px #f8efdd;
+}
+.schedule-time {
+  font-size: 27px;
+  line-height: 1.3;
+  color: var(--burgundy);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.schedule-time span {
+  display: block;
+  font-size: 12px;
+  margin-top: 5px;
+}
+.schedule-details h3 {
+  margin-bottom: 7px;
+  font-size: 29px;
+}
+.schedule-details p {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.small-note {
+  font-size: 16px;
+  color: var(--muted);
+  margin: auto;
+  letter-spacing: 0.04em;
+}
+.venues-section {
+  display: block;
+  padding-bottom: 70px;
+}
+.venues-heading {
+  position: relative;
+  padding: 72px 24px 95px;
+  background: #57192c var(--velvet-image) center/cover;
+  min-height: 320px;
+  color: var(--paper);
+}
+.venues-heading h2 {
+  color: var(--paper);
+}
+.venues-heading .eyebrow {
+  color: #e6d1ac;
+}
+.venues-heading .arabesque-divider {
+  margin-bottom: 0;
+  color: #d4b77d;
+}
+.venue-map-anchor {
+  position: relative;
+  width: calc(100% - 40px);
+  max-width: 720px;
+  margin: -44px auto 0;
+  scroll-margin-top: 24px;
+}
+.venue-map-panel {
+  padding: 16px;
+  background: #fbf3e3 var(--paper-image) center/cover;
+  border: 1px solid var(--gold);
+  outline: 1px solid #c7aa7366;
+  outline-offset: -6px;
+  box-shadow: 0 9px 30px #2a0a1412;
+}
+.venue-map-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 9px;
+}
+.venue-map-tabs button {
+  padding: 12px 3px;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+}
+.venue-map-tabs button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--burgundy);
+}
+.map-caption {
+  padding: 28px 10px 24px;
+  text-align: left;
+}
+.map-caption h3 {
+  font-size: 28px;
+}
+.map-caption p {
+  font-size: 16px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.venue-map-panel iframe {
+  display: block;
+  border: 1px solid var(--line);
+  width: 100%;
+  height: clamp(260px, 40vw, 370px);
+  background: #e5ddc9;
+}
+.directions-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 18px;
+  margin-top: 14px;
+  background: var(--burgundy);
+  color: var(--paper);
+  font-size: 16px;
+  text-align: left;
+  text-decoration: none;
+  min-height: 54px;
+}
+.directions-link span {
+  color: #e1c489;
+}
+.blessings-section {
+  background: #390b17 var(--velvet-image) center/cover;
+  padding: 70px 20px max(70px, env(safe-area-inset-bottom));
+}
+.blessings-arch {
+  background: #fbf3e3 var(--paper-image) center/cover;
+  border-radius: 50% 50% 2px 2px / 105px 105px 2px 2px;
+  outline: 1px solid #ccb07b;
+  outline-offset: -8px;
+  padding: 95px 25px 60px;
+  box-shadow: 0 15px 32px #12020b40;
+}
+.blessings-arch .eyebrow {
+  font-size: 10px;
+}
+.marriage-dua {
+  margin: 26px auto;
+  max-width: 610px;
+}
+.marriage-dua .arabic {
+  font-size: clamp(30px, 6vw, 38px);
+  line-height: 2;
+  color: var(--burgundy);
+  text-wrap: balance;
+}
+.dua-meaning {
+  font-size: 18px;
+  margin: 22px auto 12px;
+  max-width: 390px;
+  text-wrap: balance;
+}
+.marriage-dua cite {
+  font-size: 13px;
+  font-style: normal;
+  color: var(--muted);
+}
+.family-invitation {
+  max-width: 480px;
+  margin: 30px auto;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.closing-wishes {
+  font:
+    400 44px/1.4 var(--font-names),
+    cursive;
+  color: var(--burgundy);
+  margin-top: 32px;
+}
+.family-message {
+  font-size: 16px;
+  margin: 10px 0 3px;
+}
+.blessings-section .section-inner > p:not([class]) {
+  color: var(--muted);
+  font-size: 16px;
+}
+.closing-names {
+  color: var(--burgundy);
+  font:
+    400 clamp(34px, 7vw, 48px) / 1.5 var(--font-names),
+    cursive;
+  margin-top: 30px;
+}
+.closing-names span {
+  color: var(--gold);
+}
+
+.noscript-message {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--ivory);
+  padding: 30px;
+  text-align: center;
+}
+@media (min-width: 800px) {
+  .section-inner {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+  .date-insert {
+    width: 340px;
+    padding-top: 55px;
+  }
+  .programme-list {
+    margin-top: 55px;
+  }
+  .celebration-schedule li {
+    padding: 32px 0;
+  }
+  .venues-heading {
+    padding-top: 90px;
+    padding-bottom: 105px;
+  }
+  .blessings-section {
+    padding: 90px 40px;
+  }
+  .blessings-arch {
+    padding: 120px 65px 80px;
+    border-radius: 50% 50% 2px 2px / 145px 145px 2px 2px;
+  }
+}
+@media (max-width: 600px) {
+  .home-scratch-seal {
+    --seal-size: 160px;
+  }
+  .date-insert {
+    width: 285px;
+    max-width: calc(100% - 16px);
+  }
+  .date-section .section-inner {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+  .countdown-number {
+    font-size: 34px;
+  }
+  .schedule-details h3 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 350px) {
+  body {
+    font-size: 16px;
+  }
+  .section-inner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .celebration-schedule li {
+    grid-template-columns: 57px 16px 1fr;
+    gap: 8px;
+  }
+
+  .schedule-time {
+    font-size: 23px;
+  }
+  .schedule-details h3 {
+    font-size: 24px;
+  }
+  .schedule-details p {
+    font-size: 16px;
+  }
+  .schedule-section .section-inner {
+    padding-left: 29px;
+    padding-right: 20px;
+  }
+  .venue-map-anchor {
+    width: calc(100% - 28px);
+  }
+  .venue-map-panel {
+    padding: 12px;
+  }
+  .venue-map-tabs button {
+    font-size: 15px;
+  }
+  .blessings-section {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .blessings-arch {
+    padding-left: 21px;
+    padding-right: 21px;
+  }
+  .family-message {
+    font-size: 15px;
+  }
+}
+@media (hover: hover) {
+  .directions-link:hover {
+    background: #3f1020;
+  }
+  .venue-map-tabs button:hover {
+    box-shadow: inset 0 -2px var(--gold);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+
+  .countdown-number {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Native scrolling remains in charge; only screen-fitting scenes can snap. */
+html[data-invitation-scroll="enabled"] {
+  scroll-snap-type: y proximity;
+}
+.motion-scene {
+  overflow: clip;
+}
+.motion-scene[data-snap="true"] {
+  scroll-snap-align: start;
+}
+.motion-material {
+  position: absolute;
+  inset: -28px 0;
+  background: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+.programme-list {
+  position: relative;
+  margin: 44px 0 36px;
+}
+.programme-thread {
+  position: absolute;
+  left: 89px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--gold);
+  transform-origin: top;
+  pointer-events: none;
+}
+@media (min-width: 800px) {
+  .programme-list {
+    margin-top: 55px;
+  }
+}
+@media (max-width: 350px) {
+  .programme-thread {
+    left: 73px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-invitation-scroll="enabled"] {
+    scroll-snap-type: none;
+  }
+}

@@ -29,3 +29,18 @@ The review directory is a sibling of this repository. On Windows, the renderer u
 The authoring project has its own lockfile and type check. It is excluded from the root TypeScript project and Vercel uploads. GitHub CI installs and type-checks it in a separate job; video rendering is an explicit local step. Do not add these packages to the website's runtime dependencies.
 
 Media filenames are immutable/cache-versioned. For a later visual revision, bump the asset names in `render.mjs` and the website's `EnvelopeIntro` together. Earlier video versions remain available for rollback.
+
+## Edge-to-edge camera revision
+
+The current local redesign uses `RichIntroTall`, `RichIntroPortrait` and `RichIntroWide`, registered separately in Studio at 1080×2340, 1080×1920 and 1920×1080. Each is 258 frames at 60fps. The camera is computed from one frame clock; seal, invitation surface and glint are independently selectable Studio groups. A continuous cloth background avoids repeat seams while the camera travels outside the initial crop.
+
+The final frame uses `src/components/WelcomeBackdrop.tsx`, shared with the live website, without baked typography. The website owns the tap cue, live text entrance and final crossfade. New versioned media names are defined in `src/lib/intro-media.ts`.
+
+From the repository root:
+
+```sh
+node tools/envelope-animation/render-rich.mjs --stills-only
+node tools/envelope-animation/render-rich.mjs
+```
+
+The full command renders six checkpoints per format, exports silent H.264/BT.709/yuv420p at CRF20 with faststart, verifies exact 4.3s/258-frame output and decoded RGB poster equality, then installs the finished files in `public/assets`. Proofs remain in the sibling `outputs/edge-to-edge-review/render` folder. This revision is pending real phone review and has not been published to production.

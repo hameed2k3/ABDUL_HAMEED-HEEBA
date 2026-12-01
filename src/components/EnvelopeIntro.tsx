@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { introMedia, type IntroViewport } from "@/lib/intro-media";
 
 export type InvitationPhase = "closed" | "opening" | "revealing" | "open";
 
-const MOVIE = "/assets/media/follow-the-gold-v2.mp4";
-const POSTER = "/assets/images/follow-the-gold-v2.webp";
-
 type Props = {
+  viewport: IntroViewport | null;
+  fadeSeconds?: number;
   phase: InvitationPhase;
   reducedMotion: boolean;
   onStart: () => void;
@@ -16,7 +17,16 @@ type Props = {
 };
 
 /** Frame-rendered velvet introduction with a matching floral welcome handoff. */
-export function EnvelopeIntro({ phase, reducedMotion, onStart, onRevealing, onComplete }: Props) {
+export function EnvelopeIntro({
+  viewport,
+  fadeSeconds = 0.2,
+  phase,
+  reducedMotion,
+  onStart,
+  onRevealing,
+  onComplete,
+}: Props) {
+  const media = introMedia[viewport?.variant ?? "portrait"];
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const started = useRef(false);
@@ -45,13 +55,19 @@ export function EnvelopeIntro({ phase, reducedMotion, onStart, onRevealing, onCo
       reveal();
       onComplete();
     };
-    const fast = reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches || failed;
+    const fast =
+      reducedMotion ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      failed;
     if (fast) {
       movie.pause();
       setPlaying(false);
       reveal();
       try {
-        fade = overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" });
+        fade = overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 400,
+          fill: "forwards",
+        });
         void fade.finished.then(complete, () => {});
       } catch {
         overlay.classList.add("envelope-intro-fallback");
@@ -63,15 +79,23 @@ export function EnvelopeIntro({ phase, reducedMotion, onStart, onRevealing, onCo
         if (!live) return;
         const duration = Number.isFinite(movie.duration) ? movie.duration : 4.3;
         const remaining = duration - movie.currentTime;
-        if (remaining <= .8) {
+        if (remaining <= 0.8) {
           reveal();
         }
-        if (remaining <= .2) {
-          const progress = Math.min(1, Math.max(0, 1 - remaining / .2));
+        if (remaining <= fadeSeconds) {
+          const progress = Math.min(
+            1,
+            Math.max(0, 1 - remaining / fadeSeconds),
+          );
           // The video's clock drives the crossfade, including after buffering.
-          overlay.style.opacity = String(1 - progress * progress * (3 - 2 * progress));
+          overlay.style.opacity = String(
+            1 - progress * progress * (3 - 2 * progress),
+          );
         }
-        if (movie.ended) { complete(); return; }
+        if (movie.ended) {
+          complete();
+          return;
+        }
         frameId = requestAnimationFrame(update);
       };
       movie.addEventListener("ended", complete);
@@ -84,32 +108,84 @@ export function EnvelopeIntro({ phase, reducedMotion, onStart, onRevealing, onCo
       fade?.cancel();
       movie.removeEventListener("ended", complete);
     };
-  }, [running, reducedMotion, failed, onRevealing, onComplete]);
+  }, [running, reducedMotion, failed, fadeSeconds, onRevealing, onComplete]);
 
   function open() {
     if (started.current) return;
     started.current = true;
-    onStart();
-    if (reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches || failed) return;
+    // Commit the tap-time viewport and source before play(), even if a resize
+    // event has arrived before React has painted its responsive update.
+    flushSync(onStart);
+    if (
+      reducedMotion ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      failed
+    )
+      return;
     const movie = video.current;
-    if (!movie) { setFailed(true); return; }
+    if (!movie) {
+      setFailed(true);
+      return;
+    }
     // Both music and muted inline video begin within the same user gesture.
     void movie.play().catch(() => setFailed(true));
   }
 
-  return <div ref={root} className="envelope-intro" data-envelope-phase={phase} data-playing={playing}>
-    <button type="button" className="envelope-open-button" onClick={open} disabled={phase !== "closed"} aria-label="Open Abdul Hameed and Heeba’s wedding invitation">
-      <span className="envelope-viewport" aria-hidden="true">
-        <img className="envelope-poster" src={POSTER} width={1080} height={1920} alt="" fetchPriority="high" />
-        <video ref={video} className="envelope-movie" src={MOVIE} poster={POSTER} width={1080} height={1920}
-          preload="auto" muted playsInline disablePictureInPicture disableRemotePlayback
-          controlsList="nodownload nofullscreen noremoteplayback"
-          onPlaying={() => setPlaying(true)}
-          onError={() => setFailed(true)}
-          onPause={() => { if (started.current && video.current && !video.current.ended) { setPlaying(false); setFailed(true); } }} />
-        <span className="envelope-tap-hint"><span className="envelope-chevron" /><span>Tap to begin</span></span>
+  return (
+    <div
+      ref={root}
+      className="envelope-intro"
+      data-envelope-phase={phase}
+      data-playing={playing}
+      data-media-variant={viewport?.variant}
+    >
+      <button
+        type="button"
+        className="envelope-open-button"
+        onClick={open}
+        disabled={phase !== "closed" || !viewport}
+        aria-label="Open Abdul Hameed and Heeba’s wedding invitation"
+      >
+        <span className="envelope-viewport" aria-hidden="true">
+          <img
+            className="envelope-poster"
+            src={viewport ? media.poster : undefined}
+            width={media.width}
+            height={media.height}
+            alt=""
+            fetchPriority="high"
+          />
+          <video
+            ref={video}
+            className="envelope-movie"
+            src={viewport ? media.src : undefined}
+            poster={viewport ? media.poster : undefined}
+            width={media.width}
+            height={media.height}
+            preload="auto"
+            muted
+            playsInline
+            disablePictureInPicture
+            disableRemotePlayback
+            controlsList="nodownload nofullscreen noremoteplayback"
+            onPlaying={() => setPlaying(true)}
+            onError={() => setFailed(true)}
+            onPause={() => {
+              if (started.current && video.current && !video.current.ended) {
+                setPlaying(false);
+                setFailed(true);
+              }
+            }}
+          />
+          <span className="envelope-tap-hint">
+            <span className="envelope-chevron" />
+            <span>Tap to begin</span>
+          </span>
+        </span>
+      </button>
+      <span className="visually-hidden" role="status">
+        {running ? "Opening your invitation…" : ""}
       </span>
-    </button>
-    <span className="visually-hidden" role="status">{running ? "Opening your invitation…" : ""}</span>
-  </div>;
+    </div>
+  );
 }
