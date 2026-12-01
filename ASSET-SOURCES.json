@@ -244,5 +244,50 @@
     "source_url": "Approved AI-generated ivory floral welcome plate; same source as tools/envelope-animation/src/gold-art/welcome.webp",
     "local_path": "assets/images/welcome-floral-v1.webp",
     "sha256": "47b05abae7374042d733c483ce57158c70cfb0910ccd2c94fd734e9f1aeb6555"
+  },
+  {
+    "source_url": "Built-in imagegen: clean burgundy velvet surface derived from the approved velvet intro; see docs/edge-to-edge/review.md",
+    "local_path": "assets/images/velvet-surface-v1.webp",
+    "sha256": "c3ed12c06ce05ee6b3cc5968148a5118faa8e950f7a8a08b9c77e954332dba69"
+  },
+  {
+    "source_url": "Built-in imagegen: transparent matte burgundy A & H wax seal isolated from the approved velvet artwork; see docs/edge-to-edge/review.md",
+    "local_path": "assets/images/seal-matte-v1.webp",
+    "sha256": "2d6ee2356790cffb77349797d9f906bc5e8450431cedde8b7ba12ffdf2b47c25"
+  },
+  {
+    "source_url": "Built-in imagegen: separate burgundy rose, ivory jasmine and antique-gold leaf corner derived from the approved floral artwork; see docs/edge-to-edge/review.md",
+    "local_path": "assets/images/floral-corner-v1.webp",
+    "sha256": "c00d8646f2846215decbc642e5370665e65282b620d5614508bc162e12f885b4"
+  },
+  {
+    "source_url": "Remotion 4.0.547 EdgeToEdgeIntro; 258 frames, 60fps, 4.3s, H.264/yuv420p BT.709 CRF20 faststart, silent; tools/envelope-animation/render-rich.mjs",
+    "local_path": "assets/media/rich-intro-tall-v1.mp4",
+    "sha256": "7de89f06238f99370da21534d8ddae111bf4b391fe5867a267c7f2e7338fb076"
+  },
+  {
+    "source_url": "Lossless WebP from the matching rich-intro encoded first frame; decoded RGB hash equality verified by render-rich.mjs",
+    "local_path": "assets/images/rich-intro-tall-v1.webp",
+    "sha256": "0c7be6235374d549d709cf938de6bd56dac7616d3c892e1ef05553e35c2bea81"
+  },
+  {
+    "source_url": "Remotion 4.0.547 EdgeToEdgeIntro; 258 frames, 60fps, 4.3s, H.264/yuv420p BT.709 CRF20 faststart, silent; tools/envelope-animation/render-rich.mjs",
+    "local_path": "assets/media/rich-intro-portrait-v1.mp4",
+    "sha256": "726c4915a65743cb9db2fe7b83409b801746d60379c1843b3fb5f16a8cd1924f"
+  },
+  {
+    "source_url": "Lossless WebP from the matching rich-intro encoded first frame; decoded RGB hash equality verified by render-rich.mjs",
+    "local_path": "assets/images/rich-intro-portrait-v1.webp",
+    "sha256": "da7e5a9d1446af6f49ed4ec2047514cce7cef017d2852f531d4f83a1e511d3e2"
+  },
+  {
+    "source_url": "Remotion 4.0.547 EdgeToEdgeIntro; 258 frames, 60fps, 4.3s, H.264/yuv420p BT.709 CRF20 faststart, silent; tools/envelope-animation/render-rich.mjs",
+    "local_path": "assets/media/rich-intro-wide-v1.mp4",
+    "sha256": "a79b62cc7511ae0e6207bf2303937fc113423980b73167f0a933e133bb62cc80"
+  },
+  {
+    "source_url": "Lossless WebP from the matching rich-intro encoded first frame; decoded RGB hash equality verified by render-rich.mjs",
+    "local_path": "assets/images/rich-intro-wide-v1.webp",
+    "sha256": "ea6e7feb3eaa53baf99709f05d4b020ba5670027509c280886d7db9a222b36c0"
   }
 ]

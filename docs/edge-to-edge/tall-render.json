@@ -1,0 +1,51 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 2340,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "r_frame_rate": "60/1",
+      "nb_frames": "258"
+    }
+  ],
+  "format": {
+    "duration": "4.300000"
+  },
+  "composition": "RichIntroTall",
+  "crf": 20,
+  "faststart": true,
+  "posterVerified": true,
+  "decodedFirstFrameRGB": "SHA256=440de53c1a608bb6d08b46fcbd4ec475d2c410dcf64d4fda015942db7d067fb3",
+  "movieBytes": 2366170,
+  "checkpoints": [
+    [
+      0,
+      "01-closed"
+    ],
+    [
+      76,
+      "02-glide"
+    ],
+    [
+      120,
+      "03-floral-detail"
+    ],
+    [
+      171,
+      "04-rise"
+    ],
+    [
+      217,
+      "05-settled"
+    ],
+    [
+      257,
+      "06-handoff"
+    ]
+  ]
+}

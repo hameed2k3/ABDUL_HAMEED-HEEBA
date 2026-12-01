@@ -49,13 +49,13 @@ Dress code, gift information and RSVP were omitted at the user's request. The RS
 
 Five responsive sections: formal Nikah invitation, scratch-to-reveal date and countdown, celebration schedule, selectable venues and map, then marriage du’a and family wishes. The hero's Scroll down link goes directly to the date section. Scratch, Enter, Space and the Reveal date button are supported; scrolling preserves the revealed state.
 
-The accessible Tap to begin button starts the approved 4.3-second, 258-frame FollowTheGoldVelvet film. The smaller blended A & H seal rests on burgundy velvet. The camera glides along the gold border, past the rose, and settles on the floral welcome. The final 0.2 seconds fade into matching live artwork and lettering. Versioned follow-the-gold-v2 video and its first-frame poster are rendered locally using the isolated tools/envelope-animation project. Rendering is excluded from Next.js and Vercel builds.
+The accessible Tap to begin button starts a 4.3-second, 258-frame camera film. The edge-to-edge revision selects tall (1080 × 2340), portrait (1080 × 1920), or wide (1920 × 1080) media before playback. The smaller blended A & H seal rests on burgundy velvet; the camera glides toward the gold edge and rose, then rises into the floral welcome. The final 0.2 seconds fade into live website lettering. Matching backgrounds are shared between the Remotion composition and the responsive welcome. Media selection and scene height freeze during playback. Run `node tools/envelope-animation/render-rich.mjs` to render and verify all three films and their decoded first-frame posters locally. Rendering is excluded from Next.js and Vercel builds.
 
 The preview is silent. Configure invitationAudio.src in src/config/invitation.ts only after the Baith recording is chosen; the existing tap gesture then starts it. No audio element is mounted while src is null. No media controls are displayed.
 
 Reduced motion and playback failures use a short fade. An independent completion timeout releases the invitation if playback stalls. Tests and local browser evidence are recorded in docs/nikah-stationery-redesign.md.
 
-The user approved website integration and production release on 1 December 2026. Run the local checks and GitHub CI before merging the release to main.
+The user authorized production release of the edge-to-edge redesign, Framer Motion transitions and Arabic Hijri date on 1 December 2026, following the local preview. Release through the GitHub pull request and passing CI. See the [design board and local checks](docs/edge-to-edge/review.md), [motion verification](docs/edge-to-edge/framer-motion.md) and [Arabic date basis](docs/edge-to-edge/arabic-date.md). Physical iPhone/Android devices were not attached during automated work.
 
 ## GitHub and Vercel production
 

@@ -8,6 +8,15 @@ export const invitation = {
   displayDate: "03.01.27",
   fullDate: "03 January 2027",
   weekday: "Sunday",
+  // Calculated Umm al-Qura date for 03 January 2027 (daytime in India).
+  // Verified at https://aladhan.com/gregorian-hijri-calendar/1/2027.
+  // Keep the wording fixed across server/client calendar-data versions.
+  // A family-confirmed local moon-sighting date can replace this wording later.
+  hijriDate: {
+    arabic: "٢٥ رجب ١٤٤٨ هـ",
+    weekdayArabic: "الأحد",
+    calendarLabelArabic: "حسب تقويم أم القرى",
+  },
   rsvpDeadline: null,
   introduction: "Dear Friends and Family",
   welcome:
@@ -61,5 +70,6 @@ export const invitationAudio: { src: string | null; volume: number } = {
 
 export const stationery = {
   bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-  marriageDua: "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+  marriageDua:
+    "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
 } as const;
