@@ -36,13 +36,17 @@ export const metadata: Metadata = {
         ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
         : "http://localhost:3000"),
   ),
-  title: `${invitation.couple.first} & ${invitation.couple.second} | ${invitation.title}`,
-  description: `Join ${invitation.couple.first} and ${invitation.couple.second} for their Reception, Nikah and Walima on ${invitation.fullDate} in ${invitation.hometown}. View the celebration schedule and venue maps.`,
+  title: invitation.title,
+  description: "You are warmly invited.",
   openGraph: {
-    title: `${invitation.couple.first} & ${invitation.couple.second}`,
-    description:
-      "You are warmly invited to celebrate the Nikah of Abdul Hameed and Heeba.",
+    title: invitation.title,
+    description: "You are warmly invited.",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: invitation.title,
+    description: "You are warmly invited.",
   },
   icons: { icon: "/icon.svg" },
   robots: { index: false, follow: false },
