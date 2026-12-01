@@ -1,20 +1,44 @@
 import { ImageResponse } from "next/og";
-import { invitation } from "@/config/invitation";
 
-export const alt = "Abdul Hameed and Heeba — Nikah invitation, 3 January 2027";
+export const alt = "Nikah Invitation";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+// A new image identity keeps the simple artwork separate from the old preview.
+export function generateImageMetadata() {
+  return [{ id: "nikah-invitation-v2", alt, size, contentType }];
+}
+
 export default function OpenGraphImage() {
   return new ImageResponse(
-    <div style={{ display: "flex", width: "100%", height: "100%", background: "#f5eddd", padding: 35 }}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: "100%", border: "2px solid #a18450", borderRadius: "220px 220px 12px 12px", background: "#fbf5e8", color: "#68172d", gap: 20 }}>
-        <div style={{ display: "flex", fontSize: 23, letterSpacing: 8, color: "#775d53" }}>NIKAH INVITATION</div>
-        <div style={{ display: "flex", fontSize: 65 }}>{invitation.couple.first} &amp; {invitation.couple.second}</div>
-        <div style={{ display: "flex", fontSize: 28 }}>{invitation.weekday}, {invitation.fullDate}</div>
-        <div style={{ display: "flex", fontSize: 26 }}>{invitation.schedule.map((event) => `${event.label} · ${event.time}`).join(" | ")}</div>
-        <div style={{ display: "flex", fontSize: 27, color: "#775d53" }}>{invitation.hometown}</div>
+    (
+      <div
+        style={{
+          display: "flex",
+          width: "100%",
+          height: "100%",
+          background: "#f5eddd",
+          padding: 35,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: "100%",
+            border: "2px solid #a18450",
+            borderRadius: "220px 220px 12px 12px",
+            background: "#fbf5e8",
+            color: "#68172d",
+          }}
+        >
+          <div style={{ display: "flex", fontSize: 84, letterSpacing: 1 }}>
+            Nikah Invitation
+          </div>
+        </div>
       </div>
-    </div>, size,
+    ),
+    size,
   );
 }
