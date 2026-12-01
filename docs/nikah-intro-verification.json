@@ -1,0 +1,16 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "frames": 258,
+  "seconds": 4.3,
+  "codec": "h264",
+  "pixelFormat": "yuv420p",
+  "colorSpace": "bt709",
+  "audioStreams": 0,
+  "faststart": true,
+  "posterRGBExact": true,
+  "sealUnchanged": true,
+  "movieBytes": 1722621,
+  "posterBytes": 801862
+}

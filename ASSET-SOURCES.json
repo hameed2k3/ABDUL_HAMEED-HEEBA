@@ -199,5 +199,50 @@
     "source_url": "Lossless RGB WebP from the first encoded 4.3-second Remotion v5 frame; tools/envelope-animation/render.mjs",
     "local_path": "assets/images/envelope-poster-remotion-v5.webp",
     "sha256": "4d645962abeb556f9e4f3fd0ce3e5b037305112370f30ef9335ff4bd3bd94154"
+  },
+  {
+    "source_url": "Built-in image generation; prompt and original in docs/nikah-stationery-redesign.md",
+    "local_path": "assets/images/ivory-cotton-paper-v1.webp",
+    "sha256": "62753f68779160bf76c3f61efdae164b81500a5f3a2b6adf757f028c23c94f84"
+  },
+  {
+    "source_url": "Original native SVG Islamic geometry and small botanical linework",
+    "local_path": "assets/images/stationery-border-v2.svg",
+    "sha256": "eb487ad776037ee7f46daeedca063f42e22483b56df88293e2907d21a683c938"
+  },
+  {
+    "source_url": "https://github.com/aliftype/amiri; SIL OFL 1.1, license included",
+    "local_path": "assets/fonts/Amiri-Regular.ttf",
+    "sha256": "2444788b85996d795f0db7e14f3f6bfc3ea1c985e391267db0269b9e40f3447d"
+  },
+  {
+    "source_url": "Isolated Remotion 4.0.547; 1080x1920, 60fps, 258 frames / 4.3s, CRF20, camera push into lining, silent",
+    "local_path": "assets/media/envelope-opening-remotion-v7.mp4",
+    "sha256": "bd904db761a3899d8b55d82e2b22b20e10fbe0fa8cf33d3b50891820e7a50cb9"
+  },
+  {
+    "source_url": "Lossless RGB first decoded frame of Remotion v7",
+    "local_path": "assets/images/envelope-poster-remotion-v7.webp",
+    "sha256": "5b67d7736a373cc15449c99799fdc10158f85fee032e9003d4b34c13a8f8753a"
+  },
+  {
+    "source_url": "Geometric-only variant of the original stationery border for content-heavy sections",
+    "local_path": "assets/images/stationery-frame-v1.svg",
+    "sha256": "e519a551063408743de840b260633f961169afd482f7e2f2f866585c55f7e8ef"
+  },
+  {
+    "source_url": "Approved 4.3-second Remotion FollowTheGoldVelvet composition, 1080x1920 60fps 258 frames; local render-gold.mjs --velvet",
+    "local_path": "assets/media/follow-the-gold-v2.mp4",
+    "sha256": "51dc220a58fd9ac794520f73a6fd67e85601ee7f85bceba28be6030c51654957"
+  },
+  {
+    "source_url": "Lossless RGB cover from the first encoded FollowTheGoldVelvet video frame",
+    "local_path": "assets/images/follow-the-gold-v2.webp",
+    "sha256": "20d1d990743372b98bac729c1f0fe55e1be5ba3c46eed4049fffd50066e2a3b8"
+  },
+  {
+    "source_url": "Approved AI-generated ivory floral welcome plate; same source as tools/envelope-animation/src/gold-art/welcome.webp",
+    "local_path": "assets/images/welcome-floral-v1.webp",
+    "sha256": "47b05abae7374042d733c483ce57158c70cfb0910ccd2c94fd734e9f1aeb6555"
   }
 ]

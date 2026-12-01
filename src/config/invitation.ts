@@ -52,3 +52,14 @@ export const eventVenues = invitation.schedule.map((event) => ({
   time: event.time,
   ...invitation[event.venueKey],
 }));
+
+/** Set a locally hosted Baith recording here once it has been chosen. */
+export const invitationAudio: { src: string | null; volume: number } = {
+  src: null,
+  volume: 0.7,
+};
+
+export const stationery = {
+  bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+  marriageDua: "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+} as const;

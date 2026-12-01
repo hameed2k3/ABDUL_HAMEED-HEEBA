@@ -1,0 +1,43 @@
+{
+  "rejectedPlaybackMs": 499,
+  "reducedMotionMs": 459,
+  "stalledPlaybackMs": 6605,
+  "pausedRecovery": "open",
+  "repeatedTapsBlocked": true,
+  "revealingMs": 3532,
+  "normalOpeningMs": 4327,
+  "narrow": {
+    "heroHeight": 695.0499877929688,
+    "overflow": false,
+    "seal": 160,
+    "width": 320
+  },
+  "walima": {
+    "src": "https://maps.google.com/maps?q=10.334380,79.384682&z=18&output=embed",
+    "href": "https://maps.app.goo.gl/oMeu7teEoNNC65MV6"
+  },
+  "reception": {
+    "src": "https://maps.google.com/maps?q=10.343721,79.379002&z=18&output=embed",
+    "href": "https://maps.app.goo.gl/ZVoiusj1sgxoyBT29"
+  },
+  "nikah": {
+    "src": "https://maps.google.com/maps?q=10.3342879,79.3842445&z=18&output=embed",
+    "href": "https://maps.app.goo.gl/Mk8seWyREf6UM9Pz5"
+  },
+  "landscape": {
+    "overflow": false,
+    "seal": 180,
+    "width": 844
+  },
+  "desktop": {
+    "contentWidth": 680,
+    "overflow": false,
+    "revealPreserved": "true",
+    "seal": 180,
+    "width": 1440
+  },
+  "pointerScratch": true,
+  "dateStatePersists": true,
+  "silent": true,
+  "arabicRTL": true
+}

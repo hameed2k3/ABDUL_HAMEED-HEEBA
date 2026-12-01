@@ -8,12 +8,12 @@ export const contentType = "image/png";
 export default function OpenGraphImage() {
   return new ImageResponse(
     <div style={{ display: "flex", width: "100%", height: "100%", background: "#f5eddd", padding: 35 }}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: "100%", border: "2px solid #b58189", borderRadius: "220px 220px 12px 12px", background: "#6b1025", color: "#f5eddd", gap: 20 }}>
-        <div style={{ display: "flex", fontSize: 23, letterSpacing: 8, color: "#ead2be" }}>NIKAH INVITATION</div>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: "100%", border: "2px solid #a18450", borderRadius: "220px 220px 12px 12px", background: "#fbf5e8", color: "#68172d", gap: 20 }}>
+        <div style={{ display: "flex", fontSize: 23, letterSpacing: 8, color: "#775d53" }}>NIKAH INVITATION</div>
         <div style={{ display: "flex", fontSize: 65 }}>{invitation.couple.first} &amp; {invitation.couple.second}</div>
         <div style={{ display: "flex", fontSize: 28 }}>{invitation.weekday}, {invitation.fullDate}</div>
         <div style={{ display: "flex", fontSize: 26 }}>{invitation.schedule.map((event) => `${event.label} · ${event.time}`).join(" | ")}</div>
-        <div style={{ display: "flex", fontSize: 27, color: "#ead2be" }}>{invitation.hometown}</div>
+        <div style={{ display: "flex", fontSize: 27, color: "#775d53" }}>{invitation.hometown}</div>
       </div>
     </div>, size,
   );
