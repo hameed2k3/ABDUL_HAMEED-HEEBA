@@ -1,0 +1,93 @@
+/* Coordinates are percentages of the same 390 × 693.333 frame used in Remotion. */
+html { scrollbar-gutter: stable; }
+.floral-welcome {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: var(--ivory);
+  color: #511426;
+  text-align: center;
+}
+.floral-welcome-frame {
+  position: relative;
+  width: min(550px, calc(100vw - 24px), calc((100svh - 20px) * .5625));
+  aspect-ratio: 9 / 16;
+  container-type: inline-size;
+  font-family: var(--font-english), Georgia, serif;
+  line-height: normal;
+}
+.floral-welcome-paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.floral-invocation {
+  position: absolute;
+  top: 16.153846%;
+  left: 6.153846%;
+  right: 6.153846%;
+}
+.floral-invocation [lang="ar"] {
+  font: 400 8.205128cqw/1.85 var(--font-arabic), serif;
+  letter-spacing: normal;
+}
+.floral-meaning {
+  font-size: 2.948718cqw;
+  line-height: 1.5;
+  color: #573d35;
+}
+.floral-family-invite {
+  position: absolute;
+  top: 32.596154%;
+  left: 6.666667%;
+  right: 6.666667%;
+  font-size: 4.102564cqw;
+  line-height: 1.5;
+}
+.floral-couple {
+  position: absolute;
+  top: 41.682692%;
+  left: 5.128205%;
+  right: 5.128205%;
+}
+.floral-name {
+  display: block;
+  font: 400 14.871795cqw/1.08 var(--font-names), cursive;
+  white-space: nowrap;
+}
+.floral-couple small {
+  display: block;
+  font: 400 3.333333cqw/1.5 var(--font-english), Georgia, serif;
+}
+.floral-ampersand {
+  display: block;
+  font: 400 7.435897cqw/1.3 var(--font-names), cursive;
+  color: #987140;
+  margin: 1.282051cqw auto;
+}
+.floral-town {
+  position: absolute;
+  top: 75.144231%;
+  left: 6.153846%;
+  right: 6.153846%;
+  font-size: 3.589744cqw;
+  color: #78592e;
+}
+.floral-scroll {
+  position: absolute;
+  top: 86.538462%;
+  left: 6.153846%;
+  right: 6.153846%;
+  display: block;
+  font-size: 3.076923cqw;
+  text-decoration: none;
+  min-height: 44px;
+}
+.floral-scroll span {
+  display: block;
+  font-size: 5.128205cqw;
+}
+@media (min-width: 800px) {
+  body { padding: 0; }
+}

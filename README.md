@@ -8,7 +8,7 @@ Abdul Hameed & Heeba’s personalized wedding invitation.
 
 Connected to Vercel with `main` as the production branch. Pushes to `main` deploy automatically.
 
-Next.js 16.4.6, React 19 and TypeScript implementation of the supplied Sacred Garden reference. The original decorative artwork, local fonts, animation keyframes, paper textures and portrait composition are retained. The site renders through React without Tilda runtime or tracking scripts.
+Next.js 16.4.6, React 19 and TypeScript invitation redesigned as coordinated Nikah stationery: ivory cotton paper, Islamic geometric borders, burgundy wax and antique gold. Arabic is live RTL text in locally hosted Amiri. The archived Sacred Garden assets are no longer part of the page.
 
 ## Run locally
 
@@ -41,35 +41,21 @@ Edit `src/config/invitation.ts` for names, qualifications, date, events, venue n
 - Walima: 1:00 PM, Beach Street Madrasah, Adirampattinam.
 - All three venue links are the exact Google Maps links supplied by the user; separate coordinates drive the framed embedded maps.
 
-Three events appear in chronological order: Reception at 9:00 AM, Nikah at 10:00 AM and Walima at 1:00 PM. The original 570-pixel timeline remains spacious, using its first, middle and last positions with the scroll-driven rose. Up to five entries can be placed across the existing timeline slots by editing the schedule. Each event uses a venueKey, and both the arched cards and map tabs derive from that event-to-venue mapping so their labels and pins remain paired.
+Three events appear in chronological order, with responsive schedule rows. Each event owns its venueKey; venue cards and map tabs derive from this mapping so labels, directions links and pins stay paired.
 
 Dress code, gift information and RSVP were omitted at the user's request. The RSVP form is not mounted; `/api/rsvp` returns 404 while disabled. Its validation/delivery code remains dormant for a possible later request; setting a delivery environment variable alone does not expose a form.
 
-## Reference design and motion
+## Stationery design and motion
 
-Six sections retain the spacious reference composition: invitation (1327px, extended from 1240px to fit the scratch date), countdown (257px / 247px on phones), timeline (570px), location (650px / 628px on phones, extended for three arched venue cards), framed map (343px) and closing (673px). The original guest-information and RSVP sections are intentionally omitted.
+Five responsive sections: formal Nikah invitation, scratch-to-reveal date and countdown, celebration schedule, selectable venues and map, then marriage du’a and family wishes. The hero's Scroll down link goes directly to the date section. Scratch, Enter, Space and the Reveal date button are supported; scrolling preserves the revealed state.
 
-- Ivory embossed envelope with the supplied burgundy floral artwork, complete A & H seal and accessible Tap to open button. One tap starts the Remotion-polished rising-envelope animation and the existing music.
-- Inside the invitation home section, below Nikah Ceremony and above the names, scratch the A & H seal to reveal Sunday, 3 January 2027. Keyboard users can focus the same seal and press Enter or Space. No scratching is required on the opening envelope.
-- The selected 4.3-second rising motion is rebuilt from clean layers in Remotion 4.0.547, with the supplied burgundy floral paper and existing complete A & H seal. The locally rendered video is 1080 × 1920 at 60fps with restrained warm light and sharper folds. A lossless first-frame poster matches the video. The video stays hidden until playback starts and has no visible controls. Reduced motion, failed media or interrupted playback use a short fade; a 6.5-second watchdog prevents a stuck cover.
-- Garden/swans motion rendered as an animated WebP, so iOS cannot show a native video play icon over it. The floating music play/pause button is removed as requested; background music still starts on opening. A static garden image is selected for reduced-motion preferences.
-- Original scroll reveals, floating florals, petals, parchment edges, ornaments and moving timeline rose.
-- Animated countdown digits, original ornate map frame and venue-selection tabs.
-- Full-height floral closing with garden/swans in place of the sample human photo.
+The accessible Tap to begin button starts the approved 4.3-second, 258-frame FollowTheGoldVelvet film. The smaller blended A & H seal rests on burgundy velvet. The camera glides along the gold border, past the rose, and settles on the floral welcome. The final 0.2 seconds fade into matching live artwork and lettering. Versioned follow-the-gold-v2 video and its first-frame poster are rendered locally using the isolated tools/envelope-animation project. Rendering is excluded from Next.js and Vercel builds.
 
-No human photograph or unrelated New York venue illustration is served. Three arched venue cards fill the extended former illustration area, with Reception centered above the Nikah and Walima cards. The original reference is adapted to the user's content and exclusions; personalized text and artwork are not a literal pixel-for-pixel copy.
+The preview is silent. Configure invitationAudio.src in src/config/invitation.ts only after the Baith recording is chosen; the existing tap gesture then starts it. No audio element is mounted while src is null. No media controls are displayed.
 
-`src/data/scenes.json` contains positioned layers and animation keyframes. `src/app/reference.css` retains responsive source layout rules; `src/app/globals.css` supplies personalized text fitting and React component styling. `src/components/EnvelopeIntro.tsx` and `src/app/envelope.css` implement the video opener; `src/app/theme.css` applies the ivory and burgundy palette. The existing seal PNG is reused unchanged. `docs/remotion-opener.md` documents the current animation and verification; `tools/envelope-animation/README.md` explains the isolated authoring workflow. `docs/classic-opening-new-background.md` records the previous video iteration. `docs/reel-style-opener.md` records the superseded native-fold iteration and paper generation prompt. Earlier offline video-compositing files remain as history; raw reference footage remains in the separate original-site archive. `ASSET-SOURCES.json` records retained source URLs and checksums. The A & H artwork edit prompts are saved in `docs/envelope-artwork.txt` and `docs/seal-animation-fix.txt`.
+Reduced motion and playback failures use a short fade. An independent completion timeout releases the invitation if playback stalls. Tests and local browser evidence are recorded in docs/nikah-stationery-redesign.md.
 
-## Verify
-
-```sh
-npm run typecheck
-npm test
-npm run build
-```
-
-See `docs/remotion-opener.md` for current feature-preview checks; `docs/production-verification.json` records the earlier production release. Phone checks used 375 × 812 and 393 × 852 viewports. Checks covered the restored tap-to-open flow, scratch reveal inside home and keyboard access. The latest update verified all three event times, the reception pin, switching all three map tabs, reception-card navigation, the social preview, and mobile/desktop card spacing. Both media buttons remain absent. Desktop composition was also inspected previously.
+The user approved website integration and production release on 1 December 2026. Run the local checks and GitHub CI before merging the release to main.
 
 ## GitHub and Vercel production
 

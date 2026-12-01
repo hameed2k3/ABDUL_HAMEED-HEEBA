@@ -5,21 +5,7 @@ import { invitation } from "@/config/invitation";
 import { countdownParts } from "@/lib/countdown";
 
 function CountdownDigit({ value }: { value: string }) {
-  const [displayed, setDisplayed] = useState(value);
-  const [phase, setPhase] = useState("");
-  const current = useRef(value);
-  useEffect(() => {
-    if (current.current === value) return;
-    setPhase("digit-out");
-    const timer = window.setTimeout(() => {
-      current.current = value;
-      setDisplayed(value);
-      setPhase("digit-in");
-      requestAnimationFrame(() => requestAnimationFrame(() => setPhase("")));
-    }, 520);
-    return () => window.clearTimeout(timer);
-  }, [value]);
-  return <span className="countdown-number-window"><span className={`countdown-number ${phase}`}>{displayed}</span></span>;
+  return <span className="countdown-number-window"><span className="countdown-number">{value}</span></span>;
 }
 
 export function Countdown() {

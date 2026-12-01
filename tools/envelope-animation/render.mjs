@@ -8,9 +8,9 @@ import { browserOptions } from "./browser.ts";
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const project = path.resolve(directory, "../..");
-const proof = path.resolve(project, "../remotion-opener-review-v5");
-const movie = path.join(project, "public/assets/media/envelope-opening-remotion-v5.mp4");
-const poster = path.join(project, "public/assets/images/envelope-poster-remotion-v5.webp");
+const proof = path.resolve(project, "../nikah-stationery-review");
+const movie = path.join(project, "public/assets/media/envelope-opening-remotion-v7.mp4");
+const poster = path.join(project, "public/assets/images/envelope-poster-remotion-v7.webp");
 const stillsOnly = process.argv.includes("--stills");
 const browser = browserOptions();
 await mkdir(proof, { recursive: true });

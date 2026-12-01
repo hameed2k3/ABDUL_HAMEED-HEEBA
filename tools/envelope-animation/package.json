@@ -8,6 +8,7 @@
     "studio": "remotion studio src/index.ts --public-dir ../../public",
     "typecheck": "tsc --noEmit",
     "render": "node render.mjs",
+    "render:gold": "node render-gold.mjs",
     "stills": "node render.mjs --stills"
   },
   "dependencies": {

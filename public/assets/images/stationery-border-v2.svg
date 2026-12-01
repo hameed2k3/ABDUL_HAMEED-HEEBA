@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280" preserveAspectRatio="none" fill="none">
+  <defs>
+    <g id="star" stroke="#a2824d" stroke-width="1">
+      <path d="m0-15 4.4 4.4H10.6v6.2L15 0l-4.4 4.4v6.2H4.4L0 15l-4.4-4.4h-6.2V4.4L-15 0l4.4-4.4v-6.2h6.2Z"/>
+      <path d="m0-8 8 8-8 8-8-8Z"/><circle r="2"/>
+    </g>
+    <g id="sprig" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 126C33 85 20 35 58 0M16 95C1 88-1 72 3 59c14 9 18 19 13 36Zm12-31C43 66 53 56 55 43c-18 1-28 8-27 21ZM31 51C17 44 17 31 23 21c12 9 14 17 8 30ZM42 25C55 28 65 20 67 9c-15-1-23 4-25 16Z" stroke="#9b895f"/>
+      <g transform="translate(7 48)" stroke="#761c33" fill="#761c33" fill-opacity=".045">
+        <path d="M0 0C-23-18-19-31-9-29c8 1 9 9 9 16C0-34 16-34 19-24c3 9-5 17-12 21 20-9 28 3 21 11-7 7-17 1-23-3 11 18 1 29-8 23-9-5-5-17-2-24-15 15-28 5-23-5C-23-10-9-5 0 0Z"/>
+        <circle r="4" fill="#a2824d" stroke="#a2824d"/>
+      </g>
+    </g>
+    <pattern id="edge" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="m22 3 6 13 13 6-13 6-6 13-6-13L3 22l13-6Z" stroke="#a2824d" stroke-opacity=".25" stroke-width=".55"/>
+    </pattern>
+  </defs>
+  <path d="M30 80V30h50m560 0h50v50M30 1200v50h50m560 0h50v-50" stroke="#a2824d" stroke-width="1"/>
+  <path d="M42 92V42h50m536 0h50v50M42 1188v50h50m536 0h50v-50" stroke="#a2824d" stroke-width=".5"/>
+  <path d="M30 108v1064M690 108v1064M108 30h504M108 1250h504" stroke="#a2824d" stroke-opacity=".65" stroke-width=".6"/>
+  <path d="M42 108v1064M678 108v1064M108 42h504M108 1238h504" stroke="#a2824d" stroke-opacity=".35" stroke-width=".45"/>
+  <use href="#star" x="30" y="30"/><use href="#star" x="690" y="30"/>
+  <use href="#star" x="30" y="1250"/><use href="#star" x="690" y="1250"/>
+  <path d="M19 132h22v1016H19ZM679 132h22v1016h-22Z" fill="url(#edge)" opacity=".6"/>
+  <g opacity=".75"><use href="#sprig" transform="translate(70 1040)"/><use href="#sprig" transform="translate(650 240) rotate(180)"/></g>
+  <g opacity=".26" transform="translate(0 2)" stroke="#fffdf7"><path d="M54 1030c46-93 3-142 54-207m558-573c-46 93-3 142-54 207" stroke-width="2"/></g>
+</svg>

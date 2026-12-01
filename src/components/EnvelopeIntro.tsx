@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 export type InvitationPhase = "closed" | "opening" | "revealing" | "open";
 
-const MOVIE = "/assets/media/envelope-opening-remotion-v5.mp4";
-const POSTER = "/assets/images/envelope-poster-remotion-v5.webp";
+const MOVIE = "/assets/media/follow-the-gold-v2.mp4";
+const POSTER = "/assets/images/follow-the-gold-v2.webp";
 
 type Props = {
   phase: InvitationPhase;
@@ -15,7 +15,7 @@ type Props = {
   onComplete: () => void;
 };
 
-/** Remotion-polished rising motion, rendered locally with the supplied artwork. */
+/** Frame-rendered velvet introduction with a matching floral welcome handoff. */
 export function EnvelopeIntro({ phase, reducedMotion, onStart, onRevealing, onComplete }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -65,7 +65,9 @@ export function EnvelopeIntro({ phase, reducedMotion, onStart, onRevealing, onCo
         const remaining = duration - movie.currentTime;
         if (remaining <= .8) {
           reveal();
-          const progress = Math.min(1, Math.max(0, 1 - remaining / .8));
+        }
+        if (remaining <= .2) {
+          const progress = Math.min(1, Math.max(0, 1 - remaining / .2));
           // The video's clock drives the crossfade, including after buffering.
           overlay.style.opacity = String(1 - progress * progress * (3 - 2 * progress));
         }
@@ -105,7 +107,7 @@ export function EnvelopeIntro({ phase, reducedMotion, onStart, onRevealing, onCo
           onPlaying={() => setPlaying(true)}
           onError={() => setFailed(true)}
           onPause={() => { if (started.current && video.current && !video.current.ended) { setPlaying(false); setFailed(true); } }} />
-        <span className="envelope-tap-hint"><span className="envelope-chevron" /><span>Tap to open</span></span>
+        <span className="envelope-tap-hint"><span className="envelope-chevron" /><span>Tap to begin</span></span>
       </span>
     </button>
     <span className="visually-hidden" role="status">{running ? "Opening your invitation…" : ""}</span>

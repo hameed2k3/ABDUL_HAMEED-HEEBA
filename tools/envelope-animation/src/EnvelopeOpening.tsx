@@ -1,7 +1,10 @@
-import type { CSSProperties, ReactNode } from "react";
-import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { AbsoluteFill, cancelRender, continueRender, delayRender, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
-const PAPER = staticFile("assets/images/burgundy-floral-theme-v1.webp");
+import { stationery } from "../../../src/config/invitation";
+
+const PAPER = staticFile("assets/images/ivory-cotton-paper-v1.webp");
+const PRINT = staticFile("assets/images/stationery-border-v2.svg");
 const SEAL = staticFile("assets/images/wax-seal-ah-v2.png");
 const full: CSSProperties = { position: "absolute", inset: 0, width: 720, height: 1280 };
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -11,11 +14,25 @@ function Layer({ children, style }: { children: ReactNode; style?: CSSProperties
 }
 
 function Paper({ style }: { style?: CSSProperties }) {
-  return <Img src={PAPER} style={{ ...full, ...style }} />;
+  return <div style={{ ...full, ...style }}>
+    <Img src={PAPER} style={full} />
+    <div style={{ ...full, background: "#fffcf366" }} />
+    <Img src={PRINT} style={full} />
+  </div>;
 }
 
 /** Clean paper geometry, authored from a single deterministic frame clock. */
 export function EnvelopeOpening() {
+  const [fontHandle] = useState(() => delayRender("Load the stationery Amiri font"));
+  useEffect(() => {
+    let active = true;
+    const font = new FontFace("Stationery Amiri", `url(${staticFile("assets/fonts/Amiri-Regular.ttf")})`);
+    void font.load().then((loaded) => {
+      document.fonts.add(loaded);
+      if (active) continueRender(fontHandle);
+    }).catch((error: unknown) => cancelRender(error));
+    return () => { active = false; };
+  }, [fontHandle]);
   const frame = useCurrentFrame();
   const { fps, width } = useVideoConfig();
   const time = frame / fps;
@@ -29,9 +46,16 @@ export function EnvelopeOpening() {
   const waxWidth = interpolate(lift, [0, 1], [236, 294]);
   const waxHeight = interpolate(lift, [0, .55, 1], [254, 253, 205]);
   const shadowBlur = interpolate(lift, [0, 1], [3, 8]);
+  // The final camera move targets the open liner, rather than enlarging the wax.
+  const camera = interpolate(time, [2.1, 257 / fps], [0, 1], {
+    ...clamp, easing: Easing.inOut(Easing.cubic),
+  });
+  const zoom = Math.exp(Math.log(5.2) * camera);
+  const pan = 80 * zoom * camera;
 
   return <AbsoluteFill style={{ backgroundColor: "#f5eddd" }}>
     <div style={{ ...full, transform: `scale(${width / 720})`, transformOrigin: "0 0" }}>
+      <div style={{ ...full, transform: `translateY(${pan}px) scale(${zoom})`, transformOrigin: "360px 640px" }}>
       <Paper />
 
       {/* Side folds retain their print alignment with the front pocket. */}
@@ -41,7 +65,7 @@ export function EnvelopeOpening() {
       {/* Opening reveals the same ivory paper, with depth confined to the liner. */}
       <Layer style={{ clipPath: lining }}>
         <Paper />
-        <Layer style={{ background: `linear-gradient(180deg,rgba(93,62,45,${.06 + lift * .14}),rgba(93,62,45,${.18 + lift * .18}))` }}>{null}</Layer>
+        <Layer style={{ background: `linear-gradient(180deg,rgba(93,62,45,${.04 + lift * .08}),rgba(93,62,45,${.10 + lift * .10}))` }}>{null}</Layer>
         <Layer style={{ background: "radial-gradient(ellipse at 50% 55%,#fff4d5bf,transparent 57%)", opacity: light * .75 }}>{null}</Layer>
       </Layer>
 
@@ -58,7 +82,15 @@ export function EnvelopeOpening() {
 
       {/* Affine projection preserves the earlier front-facing rising-flap style. */}
       <Layer style={{ clipPath: flap }}>
-        <Paper style={{ transform: `scaleY(${tip / 653})`, transformOrigin: "50% 0" }} />
+        <Layer style={{ transform: `scaleY(${tip / 653})`, transformOrigin: "50% 0" }}>
+          <Paper />
+          <div lang="ar" dir="rtl" style={{ position: "absolute", left: 100, right: 100, top: 260,
+            textAlign: "center", fontFamily: "Stationery Amiri", fontSize: 46, lineHeight: 1.9,
+            color: "#68172d", letterSpacing: "normal", textShadow: "0 1px 0 #fffdf7" }}>{stationery.bismillah}</div>
+          <svg style={{ position: "absolute", left: 265, top: 370, width: 190, height: 30 }} viewBox="0 0 190 30" fill="none">
+            <path d="M0 15h73m44 0h73m-95-10 10 10-10 10-10-10Z" stroke="#a18450" strokeWidth=".8" />
+          </svg>
+        </Layer>
         <Layer style={{ background: `linear-gradient(165deg,#fffdf817,rgba(103,72,52,${.025 + lift * .07}))` }}>{null}</Layer>
       </Layer>
 
@@ -91,6 +123,7 @@ export function EnvelopeOpening() {
           <Img src={SEAL} style={{ position: "absolute", maxWidth: "none", width: waxWidth * 1261 / 1132,
             height: waxHeight * 1247 / 1205, left: -waxWidth * 65 / 1132, top: -waxHeight * 26 / 1205 }} />
         </div>
+      </div>
       </div>
     </div>
   </AbsoluteFill>;

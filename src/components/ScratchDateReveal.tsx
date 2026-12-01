@@ -27,13 +27,14 @@ export function ScratchDateReveal() {
       if (cancelled) return;
       context.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
       // Same complete wax cutout and pose as the opening's first frame.
-      const width = 227.727 * 1.035 / 310 * CANVAS_SIZE;
-      const height = 247.603 * 1.035 / 310 * CANVAS_SIZE;
+      const width = .96 * CANVAS_SIZE * 1132 / 1205;
+      const height = .96 * CANVAS_SIZE;
       context.drawImage(image, 65, 26, 1132, 1205,
         (CANVAS_SIZE - width) / 2, (CANVAS_SIZE - height) / 2, width, height);
       originalPixels.current = context.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE).data;
       setReady(true);
     };
+    image.onerror = () => { if (!cancelled) setReady(false); };
     image.src = "/assets/images/wax-seal-ah-v2.png";
     return () => { cancelled = true; };
   }, []);
@@ -110,6 +111,7 @@ export function ScratchDateReveal() {
       data-revealed={revealed} data-scratch-progress={progress.toFixed(2)}
       aria-label={revealed ? `Wedding date: ${invitation.weekday}, ${invitation.fullDate}` : "Scratch the A and H seal to reveal our wedding date, or press Enter"}
       onClick={(event) => { if (event.detail === 0 || !ready) revealDate(); }}>
+      {!ready && !revealed && <span className="scratch-loading">A &amp; H</span>}
       <span className="scratch-date-medallion" aria-hidden="true">
         <span className="scratch-date-day">{day}</span>
         <span className="scratch-date-month">{month}</span>
@@ -121,6 +123,7 @@ export function ScratchDateReveal() {
         onPointerUp={stopScratch} onPointerCancel={stopScratch}
         onLostPointerCapture={() => { pointerId.current = null; lastPoint.current = null; }} />
     </button>
-    <p className="home-scratch-caption" aria-live="polite">{revealed ? `${invitation.weekday}, ${invitation.fullDate}` : "Scratch to reveal our wedding date"}</p>
+    <p className="home-scratch-caption" aria-live="polite">{revealed ? <><span>{invitation.weekday}</span><strong>{invitation.fullDate}</strong></> : "Scratch the seal to reveal our date"}</p>
+    <button className="reveal-date-alternative" type="button" onClick={revealDate} disabled={revealed}>{revealed ? "Date revealed" : "Reveal date"}</button>
   </div>;
 }
